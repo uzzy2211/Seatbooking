@@ -10,7 +10,7 @@ and bookings while preventing double booking.
 ## 2. Database Information
 
 Database Name: cinesync_db
-Database Engine: MySQL 8.0+
+Database Engine: MySQL 8.0.16+
 Storage Engine: InnoDB
 
 ## 3. Database Tables
@@ -82,7 +82,26 @@ Database verification includes:
 - Expired hold release
 - Audit log verification
 
-## 10. Conclusion
+## 10. Setup and Reruns
+
+For a fresh database, run the scripts in this order:
+1. `Database/01_create_database.sql`
+2. `Database/02_indexes_seed.sql`
+3. `Database/03_procedures.sql`
+4. `Database/04_triggers.sql`
+5. `Database/05_verification.sql`
+
+The schema, seed, procedure, and trigger scripts are designed to be rerunnable:
+the schema and seed scripts avoid duplicate database objects and sample rows,
+while the procedure and trigger scripts replace their existing definitions.
+`CREATE TABLE IF NOT EXISTS` does not migrate an existing table to a changed
+definition; apply schema changes separately when upgrading an existing database.
+
+`Documentation/cinesync_database_backup.sql` is a point-in-time table-and-data
+dump. The `Database/` scripts remain the source of truth for stored procedures
+and triggers.
+
+## 11. Conclusion
 
 The database provides a structured foundation
 for CineSync's cinema reservation system,

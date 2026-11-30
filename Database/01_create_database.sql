@@ -5,7 +5,7 @@
 -- MySQL 8.0+
 -- =====================================================
 
-CREATE DATABASE cinesync_db;
+CREATE DATABASE IF NOT EXISTS cinesync_db;
 
 USE cinesync_db;
 
