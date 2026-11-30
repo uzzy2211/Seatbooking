@@ -1,4 +1,4 @@
---A.Create audit table
+-- A. Create audit table
 USE cinesync_db;
 
 CREATE TABLE IF NOT EXISTS Audit_Log (
